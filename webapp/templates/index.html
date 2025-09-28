@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Plant Disease Detection</title>
+</head>
+<body>
+    <h1>Plant Disease Detection</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" accept="image/*" capture="environment">
+        <button type="submit">Upload / Capture</button>
+    </form>
+
+    {% if error %}
+        <p style="color:red">{{ error }}</p>
+    {% endif %}
+
+    {% if prediction %}
+        <h3>Prediction: {{ prediction }}</h3>
+        <h4>Confidence: {{ confidence }}%</h4>
+        <img src="{{ filename }}" alt="Uploaded Image" width="300">
+    {% endif %}
+</body>
+</html>
